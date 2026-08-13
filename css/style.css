@@ -1,0 +1,855 @@
+/* ==========================
+   Reset
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Cinzel',serif;
+
+    background: radial-gradient(
+        circle at top,
+        #000000 0%,
+        #050505 40%,
+        #0b0813 60%,
+        #1a102b 80%,
+        #2d1654 100%
+    );
+
+    color:#fff;
+    overflow:hidden;
+    position:relative;
+
+}
+/* ==========================
+   Fog Background
+========================== */
+body::before{
+
+    content:"";
+    position:fixed;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+
+    background:
+        radial-gradient(circle at 50% 20%, rgba(157,78,221,.12), transparent 25%),
+        radial-gradient(circle at 30% 70%, rgba(157,78,221,.06), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(90,24,154,.05), transparent 40%);
+
+    filter:blur(100px);
+
+    animation:fog 25s ease-in-out infinite alternate;
+
+    pointer-events:none;
+
+    z-index:0;
+
+}
+/* ==========================
+   Mystery Box
+========================== */
+
+.relic-frame{
+
+    width:380px;
+    max-width:85vw;
+    margin:auto;
+
+    /* يبدأ مخفي */
+    opacity:0;
+    transform:translateY(40px) scale(.8);
+
+    /* يظهر بعد ثانيتين */
+    animation:showBox 1s ease forwards;
+    animation-delay:1s;
+
+}
+
+.relic-frame img{
+
+    width:100%;
+    display:block;
+
+    filter:
+        brightness(.9)
+        drop-shadow(0 0 12px rgba(157,78,221,.25));
+
+    transition:.5s;
+
+    /* يبدأ بعد ظهور الصندوق */
+    animation:
+        glow 3s ease-in-out 2s infinite,
+        floatBox 4s ease-in-out 2s infinite;
+
+}
+
+/* Animation ظهور الصندوق */
+@keyframes showBox{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px) scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+/* حركة الطفو */
+
+@keyframes floatBox{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Hover */
+
+.relic-frame img:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* Glow */
+
+@keyframes glow{
+
+    0%{
+
+        filter:
+        brightness(.85)
+        drop-shadow(0 0 8px rgba(157,78,221,.25));
+
+    }
+
+    50%{
+
+        filter:
+        brightness(1)
+        drop-shadow(0 0 30px rgba(157,78,221,.85));
+
+    }
+
+    100%{
+
+        filter:
+        brightness(.85)
+        drop-shadow(0 0 8px rgba(157,78,221,.25));
+
+    }
+
+}
+/* ==========================
+   Text
+========================== */
+
+h2{
+
+    font-size:34px;
+    margin-top:30px;
+    letter-spacing:2px;
+
+    /* English text */
+    direction:ltr;
+    text-align:center;
+
+}
+
+
+p{
+
+    color:#cfcfcf;
+    font-size:18px;
+
+    /* English text */
+    direction:ltr;
+    text-align:center;
+
+}
+
+
+/* ==========================
+   Button
+========================== */
+
+.mystery-btn{
+
+    color:#fff;
+    border:2px solid #9d4edd;
+    border-radius:40px;
+    padding:12px 45px;
+    background:transparent;
+    font-size:18px;
+
+    animation:pulse 2s infinite;
+
+    transition:.4s;
+
+}
+
+
+.mystery-btn:hover{
+
+    background:#9d4edd;
+    color:#fff;
+    transform:translateY(-5px);
+
+}
+
+
+@keyframes pulse{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(157,78,221,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 20px rgba(157,78,221,.7);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(157,78,221,0);
+
+    }
+
+}
+
+
+/* ==========================
+   Show Animation
+========================== */
+
+
+/* ==========================
+   Mystery Box
+========================== */
+
+.relic-frame{
+
+    width:380px;
+    max-width:85vw;
+    margin:auto;
+
+}
+
+
+.relic-frame img{
+
+    width:100%;
+    display:block;
+
+    filter:
+    brightness(.9)
+    drop-shadow(0 0 12px rgba(157,78,221,.25));
+
+    animation:
+        glow 3s infinite ease-in-out,
+        floatBox 4s ease-in-out infinite;
+
+    transition:.5s;
+
+}
+
+
+/* Floating Animation */
+
+@keyframes floatBox{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+
+/* Hover */
+
+.relic-frame img:hover{
+
+    scale:1.05;
+
+}
+
+
+/* Glow Animation */
+
+@keyframes glow{
+
+    0%{
+
+        filter:
+        brightness(.85)
+        drop-shadow(0 0 8px rgba(157,78,221,.25));
+
+    }
+
+    50%{
+
+        filter:
+        brightness(1)
+        drop-shadow(0 0 30px rgba(157,78,221,.85));
+
+    }
+
+    100%{
+
+        filter:
+        brightness(.85)
+        drop-shadow(0 0 8px rgba(157,78,221,.25));
+
+    }
+
+}
+
+
+/* ==========================
+   Title
+========================== */
+
+.fade-title{
+
+    display:inline-block;
+
+    width:0;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    /* Important for English typing */
+    direction:ltr;
+    text-align:left;
+
+    animation:
+    titleAppear .1s forwards,
+    typingTitle 3s steps(28,end) forwards;
+
+    animation-delay:3s,3s;
+
+}
+
+
+@keyframes titleAppear{
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes typingTitle{
+
+    from{
+
+        width:0;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* ==========================
+   Description
+========================== */
+
+.fade-text{
+
+    display:inline-block;
+
+    width:0;
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    /* Important for English typing */
+    direction:ltr;
+    text-align:left;
+
+    animation:
+    textAppear .1s forwards,
+    typingText 3s steps(35,end) forwards;
+
+    animation-delay:7s,7s;
+
+}
+
+
+@keyframes textAppear{
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes typingText{
+
+    from{
+
+        width:0;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* ==========================
+   Button
+========================== */
+
+.fade-btn{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+    animation:
+    showButton .8s ease forwards;
+
+    animation-delay:9s;
+
+}
+
+
+@keyframes showButton{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .relic-frame{
+
+        width:260px;
+
+    }
+
+    h2{
+
+        font-size:26px;
+
+    }
+
+    p{
+
+        font-size:16px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .relic-frame{
+
+        width:200px;
+
+    }
+
+    h2{
+
+        font-size:20px;
+
+    }
+
+    p{
+
+        font-size:14px;
+
+    }
+
+    .mystery-btn{
+
+        padding:10px 32px;
+        font-size:16px;
+
+    }
+
+}
+
+
+.text-btn-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    direction:ltr;
+    gap:15px;
+}
+
+.text-btn-wrapper p{
+    margin:0;
+    text-align:center;
+}
+
+.mystery-btn{
+    padding:12px 45px;
+}
+
+
+
+/*=======================
+=========================
+          CARDS
+ ========================         
+ ======================== */
+ body{
+    font-family:'Cinzel',serif;
+    background:radial-gradient(circle at top,#000,#09040f,#2d1654);
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+overflow-y:auto;
+}
+
+.title{
+    font-size:48px;
+    letter-spacing:3px;
+}
+
+.subtitle{
+    color:#bfbfbf;
+    margin-bottom:40px;
+}
+.cards-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,160px));
+    gap:30px;
+    justify-content:center;
+    max-width:600px;
+    margin:0 auto;
+    padding:0 20px;
+}
+
+.mystery-card{
+
+    width:100%;
+    aspect-ratio:4/5;
+
+    border:2px solid #9d4edd;
+    border-radius:18px;
+
+    background:#111;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    text-decoration:none;
+    color:inherit;
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    animation:
+        showCard .8s ease forwards,
+        float 5s ease-in-out infinite;
+
+    transition:
+        transform .4s,
+        box-shadow .4s;
+
+}
+
+.mystery-card i{
+
+    font-size:60px;
+    color:#9d4edd;
+    transition:.4s;
+
+}
+
+/* ==========================
+   Cards Page Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .title{
+        font-size:34px;
+    }
+
+    .mystery-card i{
+        font-size:44px;
+    }
+
+}
+
+@media(max-width:576px){
+
+    .cards-grid{
+        gap:16px;
+        padding:0 15px;
+    }
+
+    .mystery-card i{
+        font-size:34px;
+    }
+
+}
+
+@media(max-width:400px){
+
+    .title{
+        font-size:26px;
+    }
+
+    .subtitle{
+        font-size:14px;
+    }
+
+    .cards-grid{
+        gap:10px;
+        padding:0 12px;
+    }
+
+    .mystery-card i{
+        font-size:26px;
+    }
+
+}
+
+/* ظهور الكارت */
+
+@keyframes showCard{
+
+    from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* الطفو */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+/* Hover */
+
+.mystery-card:hover{
+
+    transform:translateY(-15px) scale(1.08);
+
+    box-shadow:0 0 25px rgba(157,78,221,.8);
+
+}
+
+.mystery-card:hover i{
+
+    color:#fff;
+    transform:rotate(10deg) scale(1.15);
+
+}
+
+/* ترتيب ظهور الكروت */
+
+.mystery-card:nth-child(1){animation-delay:3.5s,4.3s;}
+.mystery-card:nth-child(2){animation-delay:3.8s,4.6s;}
+.mystery-card:nth-child(3){animation-delay:4.1s,4.9s;}
+.mystery-card:nth-child(4){animation-delay:4.4s,5.2s;}
+.mystery-card:nth-child(5){animation-delay:4.7s,5.5s;}
+.mystery-card:nth-child(6){animation-delay:5.0s,5.8s;}
+.mystery-card:nth-child(7){animation-delay:5.3s,6.1s;}
+.mystery-card:nth-child(8){animation-delay:5.6s,6.4s;}
+.mystery-card:nth-child(9){animation-delay:5.9s,6.7s;}
+
+.mystery-card{
+    text-decoration:none;
+    color:inherit;
+} 
+
+/*  */
+
+#message{
+
+    position:fixed;
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:40px;
+    color:#fff;
+
+    text-align:center;
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+#message.show{
+
+    opacity:1;
+
+}
+
+/* ==========================
+   Text Animation
+========================== */
+
+.title span,
+.subtitle span{
+
+    opacity:0;
+
+    display:inline-block;
+
+    transform:translateY(15px);
+
+    animation:showWord .5s forwards;
+
+}
+
+@keyframes showWord{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* Title */
+
+.title span:nth-child(1){
+    animation-delay:0s;
+}
+
+.title span:nth-child(2){
+    animation-delay:.5s;
+}
+
+/* Subtitle */
+
+.subtitle span:nth-child(1){
+    animation-delay:1.2s;
+}
+
+.subtitle span:nth-child(2){
+    animation-delay:1.5s;
+}
+
+.subtitle span:nth-child(3){
+    animation-delay:1.8s;
+}
+
+.subtitle span:nth-child(4){
+    animation-delay:2.1s;
+}
+
+.subtitle span:nth-child(5){
+    animation-delay:2.4s;
+}
+
+.subtitle span:nth-child(6){
+    animation-delay:2.7s;
+}
+
+
+

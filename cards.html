@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mystery Game</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+
+    <div class="container text-center pt-5 pb-5">
+
+        <h1 class="title">
+
+            <span>Choose</span>
+            <span>Wisely.</span>
+
+        </h1>
+
+        <p class="subtitle">
+
+            <span>Only</span>
+            <span>one</span>
+            <span>symbol</span>
+            <span>holds</span>
+            <span>the</span>
+            <span>secret.</span>
+
+        </p>
+
+    </div>
+
+
+
+    <div class="cards-grid">
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-crown"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-gem"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-skull"></i>
+        </div>
+
+        <!-- الكارت الصحيح -->
+        <div class="mystery-card" data-correct="true">
+            <i class="fa-solid fa-key"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-eye"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-dragon"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-scroll"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-mask"></i>
+        </div>
+
+        <div class="mystery-card" data-correct="false">
+            <i class="fa-solid fa-moon"></i>
+        </div>
+
+    </div>
+
+    <div id="message">
+
+    </div>
+
+
+    </div>
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="main.js"></script>
+
+</body>
+
+</html>

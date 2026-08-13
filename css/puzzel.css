@@ -1,0 +1,484 @@
+/* ==========================
+   Reset
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* ==========================
+   Body
+========================== */
+
+body{
+
+    font-family:'Cinzel',serif;
+
+    background:radial-gradient(
+        circle at top,
+        #000000 0%,
+        #09040f 45%,
+        #2d1654 100%
+    );
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* ==========================
+   Symbol
+========================== */
+
+.symbol{
+
+    font-size:70px;
+
+    color:#9d4edd;
+
+    text-shadow:
+        0 0 15px rgba(157,78,221,.6),
+        0 0 30px rgba(157,78,221,.4);
+
+}
+
+
+/* ظهور الرمز */
+
+.fade-symbol{
+
+    opacity:0;
+
+    animation:
+        showSymbol .8s ease forwards;
+
+}
+
+
+@keyframes showSymbol{
+
+    from{
+
+        opacity:0;
+        transform:scale(.6);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* حركة توهج الرمز بعد ظهوره */
+
+.symbol i{
+
+    animation:
+        glow 2.5s ease-in-out 1.5s infinite;
+
+}
+
+
+@keyframes glow{
+
+    0%,100%{
+
+        text-shadow:
+            0 0 10px rgba(157,78,221,.4);
+
+    }
+
+    50%{
+
+        text-shadow:
+            0 0 25px rgba(157,78,221,1),
+            0 0 45px rgba(157,78,221,.8);
+
+    }
+
+}
+
+
+/* ==========================
+   Title
+========================== */
+
+.title{
+
+    font-size:46px;
+
+    letter-spacing:3px;
+
+    margin-bottom:40px;
+
+}
+
+
+/* ظهور العنوان مرة واحدة */
+
+.fade-title{
+
+    opacity:0;
+
+    animation:
+        showTitle .8s ease forwards;
+
+    animation-delay:1s;
+
+}
+
+
+@keyframes showTitle{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+   Riddle
+========================== */
+
+.riddle p{
+
+    font-size:22px;
+
+    color:#d8d8d8;
+
+    letter-spacing:1px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* الكلمات مخفية في البداية */
+
+.riddle span{
+
+    display:inline-block;
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    animation:
+        showWord .5s ease forwards;
+
+}
+
+
+/* ظهور الكلمات */
+
+@keyframes showWord{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+   Word Timing
+========================== */
+
+/* السطر الأول */
+
+.riddle p:nth-child(1) span:nth-child(1){
+    animation-delay:2s;
+}
+
+.riddle p:nth-child(1) span:nth-child(2){
+    animation-delay:2.3s;
+}
+
+.riddle p:nth-child(1) span:nth-child(3){
+    animation-delay:2.6s;
+}
+
+.riddle p:nth-child(1) span:nth-child(4){
+    animation-delay:2.9s;
+}
+
+
+/* السطر الثاني */
+
+.riddle p:nth-child(2) span:nth-child(1){
+    animation-delay:3.2s;
+}
+
+.riddle p:nth-child(2) span:nth-child(2){
+    animation-delay:3.5s;
+}
+
+.riddle p:nth-child(2) span:nth-child(3){
+    animation-delay:3.8s;
+}
+
+.riddle p:nth-child(2) span:nth-child(4){
+    animation-delay:4.1s;
+}
+
+.riddle p:nth-child(2) span:nth-child(5){
+    animation-delay:4.4s;
+}
+
+
+/* السطر الثالث */
+
+.riddle p:nth-child(3) span:nth-child(1){
+    animation-delay:4.9s;
+}
+
+.riddle p:nth-child(3) span:nth-child(2){
+    animation-delay:5.2s;
+}
+
+.riddle p:nth-child(3) span:nth-child(3){
+    animation-delay:5.5s;
+}
+
+
+/* ==========================
+   Input + Button
+========================== */
+
+.input-box{
+
+    opacity:0;
+
+    animation:
+        showInput .8s ease forwards;
+
+    animation-delay:6.2s;
+
+}
+
+
+@keyframes showInput{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+   Input
+========================== */
+
+.answer-input{
+
+    width:350px;
+
+    margin:auto;
+
+    background:#111;
+
+    border:2px solid #9d4edd;
+
+    color:#fff;
+
+    text-align:center;
+
+    font-size:20px;
+
+    border-radius:40px;
+
+    padding:14px;
+
+}
+
+
+.answer-input::placeholder{
+
+    color:#888;
+
+}
+
+
+.answer-input:focus{
+
+    background:#111;
+
+    color:#fff;
+
+    border-color:#c77dff;
+
+    box-shadow:
+        0 0 18px rgba(157,78,221,.7);
+
+}
+
+
+/* ==========================
+   Button
+========================== */
+
+.mystery-btn{
+
+    color:#fff;
+
+    border:2px solid #9d4edd;
+
+    border-radius:40px;
+
+    padding:12px 45px;
+
+    background:transparent;
+
+    font-size:18px;
+
+    transition:.4s;
+
+}
+
+
+.mystery-btn:hover{
+
+    background:#9d4edd;
+
+    color:#fff;
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 20px rgba(157,78,221,.8);
+
+}
+
+
+/* ==========================
+   Message
+========================== */
+
+#message{
+
+    font-size:24px;
+
+    min-height:40px;
+
+    margin-top:30px;
+
+    color:#FFD700;
+
+}
+
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .title{
+
+        font-size:34px;
+
+    }
+
+    .symbol{
+
+        font-size:55px;
+
+    }
+
+    .riddle p{
+
+        font-size:18px;
+
+    }
+
+    .answer-input{
+
+        width:90%;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .title{
+
+        font-size:24px;
+
+    }
+
+    .symbol{
+
+        font-size:40px;
+
+    }
+
+    .riddle p{
+
+        font-size:15px;
+
+    }
+
+    .answer-input{
+
+        width:100%;
+        font-size:16px;
+        padding:12px;
+
+    }
+
+    .mystery-btn{
+
+        padding:10px 32px;
+        font-size:16px;
+
+    }
+
+}
+
+.container{
+
+    padding-left:20px;
+    padding-right:20px;
+
+}

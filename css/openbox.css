@@ -1,0 +1,768 @@
+
+
+/* ==========================
+   Reset
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+/* ==========================
+   Body
+========================== */
+
+body{
+
+    font-family:'Cinzel',serif;
+
+    background:radial-gradient(
+        circle at top,
+        #000000 0%,
+        #09040f 45%,
+        #2d1654 100%
+    );
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+    transition:
+        background 2s ease,
+        color 2s ease;
+
+}
+
+
+/* ==========================
+   Main Container
+========================== */
+
+.game-container{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+/* ==========================
+   Mystery Box
+========================== */
+
+.mystery-box{
+
+    width:380px;
+    max-width:85vw;
+
+    cursor:pointer;
+
+    transition:
+        transform .8s ease,
+        filter .8s ease;
+
+}
+
+
+.mystery-box img{
+
+    width:100%;
+
+    display:block;
+
+    filter:
+        brightness(.85)
+        drop-shadow(
+            0 0 12px
+            rgba(157,78,221,.3)
+        );
+
+    transition:
+        filter .8s ease,
+        transform .8s ease;
+
+}
+
+
+/* ==========================
+   Box Glow
+========================== */
+
+.mystery-box.box-active img{
+
+    filter:
+        brightness(1.3)
+        drop-shadow(
+            0 0 20px
+            rgba(157,78,221,1)
+        )
+        drop-shadow(
+            0 0 50px
+            rgba(157,78,221,.8)
+        );
+
+    transform:scale(1.08);
+
+}
+
+
+/* ==========================
+   Hidden Key
+========================== */
+
+.hidden-key{
+
+    margin-top:30px;
+
+    cursor:pointer;
+
+    opacity:0;
+
+}
+
+
+.hidden-key i{
+
+    font-size:75px;
+
+    color:#9d4edd;
+
+    text-shadow:
+        0 0 15px rgba(157,78,221,.6);
+
+    transition:.5s;
+
+}
+
+
+.hidden-key:hover i{
+
+    color:#fff;
+
+    transform:scale(1.15);
+
+    text-shadow:
+        0 0 20px #9d4edd,
+        0 0 50px #9d4edd;
+
+}
+
+
+/* ==========================
+   Key Appearance
+========================== */
+
+.key-show{
+
+    animation:keyAppear .8s ease forwards;
+
+}
+
+
+@keyframes keyAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(30px)
+            scale(.5);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* ==========================
+   Message
+========================== */
+
+#message{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    color:#d8d8d8;
+
+    opacity:0;
+
+}
+
+
+.message-show{
+
+    animation:
+        messageAppear .8s ease forwards;
+
+}
+
+
+@keyframes messageAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+   Key Click
+========================== */
+
+.key-click i{
+
+    animation:keyExplosion 1s ease forwards;
+
+}
+
+
+@keyframes keyExplosion{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.5);
+
+        color:#fff;
+
+        text-shadow:
+            0 0 20px #9d4edd,
+            0 0 50px #9d4edd,
+            0 0 100px #fff;
+
+    }
+
+    100%{
+
+        transform:scale(2.5);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ==========================
+   Final Screen
+========================== */
+
+.final-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#fff;
+
+    color:#111;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:scale(1.1);
+
+    transition:
+
+        opacity 2s ease,
+
+        visibility 2s ease,
+
+        transform 2s ease;
+
+    z-index:20;
+
+}
+
+
+/* ==========================
+   Final Screen Show
+========================== */
+
+.final-screen.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:scale(1);
+
+}
+
+
+/* ==========================
+   Final Symbol
+========================== */
+
+.final-symbol{
+
+    font-size:60px;
+
+    color:#FFD700;
+
+    margin-bottom:15px;
+
+    animation:
+        finalGlow 2s ease-in-out infinite;
+
+}
+
+
+@keyframes finalGlow{
+
+    0%,100%{
+
+        text-shadow:
+            0 0 5px rgba(255,215,0,.3);
+
+    }
+
+    50%{
+
+        text-shadow:
+            0 0 20px rgba(255,215,0,.9),
+            0 0 40px rgba(255,215,0,.5);
+
+    }
+
+}
+
+
+/* ==========================
+   Final Title
+========================== */
+
+.final-screen h1{
+
+    font-size:52px;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+
+}
+
+
+/* ==========================
+   Final Text
+========================== */
+
+.final-screen > p{
+
+    font-size:20px;
+
+    color:#666;
+
+}
+
+
+/* ==========================
+   Developer Card
+========================== */
+
+.developer-card{
+
+    margin-top:45px;
+
+    padding:30px 60px;
+
+    width:380px;
+    max-width:90vw;
+
+    background:#fff;
+
+    border:1px solid #ddd;
+
+    border-radius:20px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.12);
+
+}
+
+
+/* ==========================
+   Developer Small Text
+========================== */
+
+.developer-card span{
+
+    font-size:14px;
+
+    color:#777;
+
+    letter-spacing:2px;
+
+}
+
+
+/* ==========================
+   Developer Name
+========================== */
+
+.developer-card h2{
+
+    margin-top:12px;
+
+    font-size:32px;
+
+    color:#9d4edd;
+
+    letter-spacing:1px;
+
+}
+
+
+/* ==========================
+   Developer Role
+========================== */
+
+.developer-card p{
+
+    margin-top:5px;
+
+    font-size:16px;
+
+    color:#555;
+
+    letter-spacing:2px;
+
+}
+
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:768px){
+
+    .mystery-box{
+
+        width:270px;
+
+    }
+
+
+    .hidden-key i{
+
+        font-size:60px;
+
+    }
+
+
+    #message{
+
+        font-size:18px;
+
+    }
+
+
+    .final-screen h1{
+
+        font-size:34px;
+
+    }
+
+
+    .final-screen > p{
+
+        font-size:16px;
+
+    }
+
+
+    .developer-card{
+
+        width:85%;
+
+        padding:25px 20px;
+
+    }
+
+
+    .developer-card h2{
+
+        font-size:26px;
+
+    }
+
+}
+
+@media(max-width:400px){
+
+    .mystery-box{
+
+        width:200px;
+
+    }
+
+    .hidden-key i{
+
+        font-size:46px;
+
+    }
+
+    #message{
+
+        font-size:15px;
+
+        padding:0 10px;
+
+    }
+
+    .final-screen h1{
+
+        font-size:24px;
+
+    }
+
+    .final-screen > p{
+
+        font-size:14px;
+        padding:0 12px;
+
+    }
+
+    .developer-card h2{
+
+        font-size:22px;
+
+    }
+
+}
+
+
+/* ==========================
+   Developer Skills
+========================== */
+
+.developer-skills{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.developer-skills span{
+    padding:7px 14px;
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:20px;
+    color:#000000;
+    font-size:13px;
+    letter-spacing:1px;
+    background:rgba(255,255,255,.04);
+}
+
+
+/* ==========================
+   Developer Contact
+========================== */
+
+.developer-contact{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-top:25px;
+}
+
+
+/* ==========================
+   Contact Item
+========================== */
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    width:260px;
+    padding:10px 15px;
+
+    color:#ddd;
+    text-decoration:none;
+
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:10px;
+
+    background:rgba(255,255,255,.03);
+
+    transition:.3s ease;
+}
+
+.contact-item i{
+    font-size:18px;
+}
+
+.contact-item span{
+    font-size:14px;
+}
+
+
+/* ==========================
+   Contact Hover
+========================== */
+
+.contact-item:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,.08);
+    border-color:rgba(255,255,255,.35);
+    color:#fff;
+}
+
+
+/* ==========================
+   Final Credit
+========================== */
+
+.developer-credit{
+    margin-top:28px;
+
+    font-size:12px;
+    letter-spacing:1px;
+
+    color:#777;
+}
+
+.developer-credit strong{
+    display:block;
+    margin-top:6px;
+
+    color:#ddd;
+    font-size:14px;
+}
+
+
+/* ==========================
+   Mobile
+========================== */
+
+@media(max-width:576px){
+
+    .developer-card{
+        width:90%;
+        max-width:350px;
+        padding:25px 18px;
+    }
+
+    .final-screen{
+        padding:20px;
+    }
+
+    .contact-item{
+        width:100%;
+        max-width:280px;
+    }
+
+    .developer-skills{
+        gap:7px;
+    }
+
+    .developer-skills span{
+        font-size:12px;
+        padding:6px 11px;
+    }
+
+}
+.contact-item i{
+    font-size:20px;
+    transition:.3s ease;
+}
+
+/* Gmail */
+.email i{
+    color:#EA4335;
+}
+
+/* LinkedIn */
+.linkedin i{
+    color:#0A66C2;
+}
+
+/* GitHub */
+.github i{
+    color:#d8b4fe;
+}
+
+
+/* Icon Hover */
+
+.contact-item:hover i{
+    transform:scale(1.15);
+}
+
+.email:hover i{
+    color:#ff5c5c;
+}
+
+.linkedin:hover i{
+    color:#3d8fe0;
+}
+
+.github:hover i{
+    color:#d8b4fe;
+}
